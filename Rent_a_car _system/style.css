@@ -1,0 +1,258 @@
+/* ==========================================
+   1. GENERAL STYLES
+========================================== */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+    color: #1e293b;
+    background-color: #ffffff;
+}
+
+.page-section {
+    padding: 75px 0;
+}
+
+.bg-light-gray {
+    background-color: #f4f6fa;
+}
+
+.small-heading {
+    color: #d97706;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.section-title {
+    font-size: 34px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+
+/* ==========================================
+   2. NAVIGATION BAR
+========================================== */
+.main-navbar {
+    background-color: #0f172a;
+    padding: 14px 0;
+}
+
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    display: block;
+}
+
+.footer-logo-img {
+    width: 36px;
+    height: 36px;
+    display: block;
+}
+
+.main-navbar .nav-link {
+    color: #e2e8f0;
+    font-weight: 600;
+    margin: 0 6px;
+}
+
+.main-navbar .nav-link:hover {
+    color: #f59e0b;
+}
+
+
+/* ==========================================
+   3. HOME CAROUSEL
+========================================== */
+.hero-img {
+    height: 75vh;
+    min-height: 460px;
+    object-fit: cover;
+}
+
+/* Dark layer so white text is easy to read */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.58);
+}
+
+.hero-text {
+    top: 50%;
+    transform: translateY(-50%);
+    bottom: auto;
+    z-index: 2;
+}
+
+.hero-text h1 {
+    font-size: 46px;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+.hero-text p {
+    font-size: 18px;
+    margin-bottom: 24px;
+}
+
+
+/* ==========================================
+   4. ABOUT US
+========================================== */
+.about-img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+}
+
+
+/* ==========================================
+   5. SERVICES
+========================================== */
+.service-card {
+    background-color: #ffffff;
+    padding: 32px 24px;
+    border-radius: 14px;
+    height: 100%;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+.service-icon {
+    font-size: 36px;
+    color: #f59e0b;
+    display: inline-block;
+    margin-bottom: 14px;
+}
+
+.service-card h4 {
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    color: #64748b;
+    margin-bottom: 0;
+}
+
+
+/* ==========================================
+   6. RENT A CAR CARDS
+========================================== */
+.car-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.car-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.car-img {
+    height: 220px;
+    object-fit: cover;
+}
+
+.price-tag {
+    background-color: #fef3c7;
+    color: #92400e;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 8px;
+}
+
+
+/* ==========================================
+   7. BOOKING & CONTACT BOXES
+========================================== */
+.box-card {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.contact-box {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 32px;
+    border-radius: 14px;
+}
+
+.map-box {
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+
+/* ==========================================
+   8. FOOTER
+========================================== */
+.site-footer {
+    background-color: #0f172a;
+    color: #cbd5e1;
+    padding: 55px 0 24px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: #f59e0b;
+}
+
+
+/* ==========================================
+   9. MOBILE RESPONSIVE
+========================================== */
+@media (max-width: 768px) {
+    .page-section {
+        padding: 50px 0;
+    }
+
+    .hero-text h1 {
+        font-size: 30px;
+    }
+
+    .hero-text p {
+        font-size: 15px;
+    }
+
+    .about-img {
+        height: 270px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+}
