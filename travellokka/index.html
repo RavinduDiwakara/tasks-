@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="TravelLokka — Discover curated Sri Lankan destinations, tour packages, and easy booking requests.">
+  <title>TravelLokka — Discover Sri Lanka</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Bootstrap 5.3 & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom Theme -->
+  <link href="assets/css/styles.css" rel="stylesheet">
+</head>
+
+<body>
+  <div id="site-navbar"></div>
+
+  <main id="main-content">
+    <!-- Hero Section (FR-01) -->
+    <header class="tl-hero">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-8 col-xl-7">
+            <span class="tl-hero-badge">
+              <i class="bi bi-stars text-coral" aria-hidden="true"></i>
+              Authentic Sri Lankan Journeys
+            </span>
+            <h1>Where misty highlands meet golden southern bays.</h1>
+            <p class="lead mb-4">
+              Explore ancient rock citadels, scenic hill-country train rides, wild elephant safaris, and unhurried
+              coastal ramparts — crafted into effortless itineraries with TravelLokka.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="destinations.html" class="btn btn-accent btn-lg">
+                Explore Destinations <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+              </a>
+              <a href="packages.html" class="btn btn-light-outline btn-lg">
+                View Tour Packages
+              </a>
+            </div>
+
+            <div class="tl-hero-stats">
+              <div class="tl-hero-stat">
+                <strong id="stat-destinations">6+</strong>
+                <span>Curated Destinations</span>
+              </div>
+              <div class="tl-hero-stat">
+                <strong id="stat-packages">6</strong>
+                <span>Tour Packages</span>
+              </div>
+              <div class="tl-hero-stat">
+                <strong>24h</strong>
+                <span>Enquiry Response</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Floating Quick Trip Request Bar -->
+    <section class="container" aria-label="Quick booking request starter">
+      <div class="tl-quick-bar">
+        <form id="quick-booking-form" class="row g-3 align-items-end">
+          <div class="col-lg-5">
+            <label for="quick-selection" class="form-label mb-1">Destination or Tour Package</label>
+            <select id="quick-selection" class="form-select">
+              <option value="">Choose a destination or package</option>
+            </select>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <label for="quick-date" class="form-label mb-1">Preferred Date</label>
+            <input type="date" id="quick-date" class="form-control">
+          </div>
+          <div class="col-sm-6 col-lg-2">
+            <label for="quick-travellers" class="form-label mb-1">Travellers</label>
+            <input type="number" id="quick-travellers" class="form-control" min="1" max="30" value="2">
+          </div>
+          <div class="col-lg-2 d-grid">
+            <button type="submit" class="btn btn-teal py-2">
+              <i class="bi bi-send me-1" aria-hidden="true"></i> Plan Trip
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Featured Destinations (FR-01, FR-02) -->
+    <section class="py-5 my-3" aria-labelledby="featured-dest-heading">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+          <div>
+            <span class="section-eyebrow"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Featured
+              Destinations</span>
+            <h2 id="featured-dest-heading" class="section-title mb-0">Iconic places to begin your story</h2>
+          </div>
+          <a href="destinations.html" class="btn btn-outline-teal align-self-start align-self-md-auto">
+            All Destinations <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div id="featured-destinations-grid" class="row g-4"></div>
+      </div>
+    </section>
+
+    <!-- Why TravelLokka -->
+    <section class="py-5 bg-sand" aria-labelledby="why-heading">
+      <div class="container py-2">
+        <div class="text-center max-w-640 mx-auto mb-5">
+          <span class="section-eyebrow justify-content-center"><i class="bi bi-award-fill" aria-hidden="true"></i> Why
+            Choose TravelLokka</span>
+          <h2 id="why-heading" class="section-title">Travel information made clear, booking made simple</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="tl-feature-card">
+              <div class="tl-feature-icon" aria-hidden="true"><i class="bi bi-compass"></i></div>
+              <h3 class="h5 text-teal">Local Expertise</h3>
+              <p class="small text-muted-tl mb-0">Handpicked routes covering cultural icons, misty tea trails, wildlife
+                sanctuaries, and southern coasts.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="tl-feature-card">
+              <div class="tl-feature-icon" aria-hidden="true"><i class="bi bi-card-checklist"></i></div>
+              <h3 class="h5 text-teal">Transparent Packages</h3>
+              <p class="small text-muted-tl mb-0">Clear durations, estimated prices, and itemized inclusions so you know
+                exactly what each tour offers.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="tl-feature-card">
+              <div class="tl-feature-icon" aria-hidden="true"><i class="bi bi-shield-check"></i></div>
+              <h3 class="h5 text-teal">No-Risk Requests</h3>
+              <p class="small text-muted-tl mb-0">Submit a simple booking enquiry first — no online payment or card
+                details are collected on this website.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="tl-feature-card">
+              <div class="tl-feature-icon" aria-hidden="true"><i class="bi bi-headset"></i></div>
+              <h3 class="h5 text-teal">Friendly Support</h3>
+              <p class="small text-muted-tl mb-0">Direct access to our Colombo travel coordinators for custom schedules,
+                family trips, and travel advice.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Tour Packages (FR-01, FR-04) -->
+    <section class="py-5 my-3" aria-labelledby="featured-pkg-heading">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+          <div>
+            <span class="section-eyebrow"><i class="bi bi-luggage-fill" aria-hidden="true"></i> Signature
+              Packages</span>
+            <h2 id="featured-pkg-heading" class="section-title mb-0">Thoughtfully paced tour packages</h2>
+          </div>
+          <a href="packages.html" class="btn btn-outline-teal align-self-start align-self-md-auto">
+            All Tour Packages <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div id="featured-packages-grid" class="row g-4"></div>
+      </div>
+    </section>
+
+    <!-- Call to Action Banner -->
+    <section class="container pb-5 mb-3">
+      <div class="tl-cta-banner">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <span class="badge rounded-pill text-bg-light text-teal mb-3 px-3 py-2 fw-semibold">Custom Itineraries
+              Available</span>
+            <h2 class="display-6 fw-bold mb-2">Planning a unique trip across Sri Lanka?</h2>
+            <p class="mb-0 text-white-50">Tell us your preferred destinations, travel dates, and group size — our team
+              will reply with a tailored proposal.</p>
+          </div>
+          <div class="col-lg-4 text-lg-end d-flex flex-wrap gap-2 justify-content-lg-end">
+            <a href="booking.html" class="btn btn-accent">
+              <i class="bi bi-calendar2-check me-2" aria-hidden="true"></i>Request Booking
+            </a>
+            <a href="contact.html" class="btn btn-light-outline">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/home.js"></script>
+</body>
+
+</html>

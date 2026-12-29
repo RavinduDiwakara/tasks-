@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TravelLokka Administrator Portal — Manage destinations, tour packages, booking requests, and enquiries.">
+  <title>Admin Portal — TravelLokka</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <main id="main-content">
+    <!-- Admin Login Gate (FR-10, NFR-04) -->
+    <section id="admin-login-section" class="tl-admin-login-wrap">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-md-7 col-lg-5">
+            <div class="tl-form-card shadow">
+              <div class="text-center mb-4">
+                <div class="tl-brand-mark mx-auto mb-3" style="width:52px;height:52px;font-size:1.45rem;" aria-hidden="true">
+                  <i class="bi bi-shield-lock-fill"></i>
+                </div>
+                <h1 class="h3 text-teal font-display mb-1">Administrator Sign In</h1>
+                <p class="small text-muted-tl mb-0">Protected area for managing destinations, packages, and customer enquiries.</p>
+              </div>
+
+              <div id="login-feedback" aria-live="polite"></div>
+
+              <form id="admin-login-form" novalidate>
+                <div class="mb-3">
+                  <label for="adm-username" class="form-label">Username or Email <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="adm-username" placeholder="admin or admin@travellokka.lk" required autocomplete="username">
+                  <div class="invalid-feedback">Please enter your username or email.</div>
+                </div>
+                <div class="mb-3">
+                  <label for="adm-password" class="form-label">Password <span class="text-danger">*</span></label>
+                  <div class="input-group">
+                    <input type="password" class="form-control" id="adm-password" placeholder="Enter password" required autocomplete="current-password">
+                    <button type="button" class="btn btn-outline-secondary" id="toggle-pwd-btn" aria-label="Show or hide password">
+                      <i class="bi bi-eye" aria-hidden="true"></i>
+                    </button>
+                    <div class="invalid-feedback">Please enter your password.</div>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-teal w-100 mt-2">
+                  <i class="bi bi-box-arrow-in-right me-2" aria-hidden="true"></i>Sign In
+                </button>
+              </form>
+
+              <div class="mt-4 p-3 bg-sand rounded-3 border small" style="border-color: var(--tl-border) !important;">
+                <div class="fw-bold text-teal mb-1"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Academic Demo Credentials</div>
+                <div>Username: <code>admin</code> &nbsp;|&nbsp; Password: <code>Admin@123</code></div>
+                <div class="text-muted-tl mt-1" style="font-size: 0.78rem;">
+                  Passwords are verified against a salted SHA-256 hash — never stored as plain text (SRS Section 6).
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Protected Dashboard (FR-11, FR-12, FR-13) -->
+    <section id="admin-dashboard-section" class="d-none pb-5">
+      <header class="tl-page-header py-4">
+        <div class="container">
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+              <span class="small text-white-50 text-uppercase fw-semibold" style="letter-spacing:0.08em;">Management Console</span>
+              <h1 class="h2 mb-1">Welcome back, <span id="admin-display-name">Admin</span></h1>
+              <p class="small text-white-50 mb-0">Changes saved here update the public website immediately via local storage.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" id="reset-demo-btn" class="btn btn-sm btn-light-outline">
+                <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Reset Demo Data
+              </button>
+              <button type="button" id="admin-logout-btn" class="btn btn-sm btn-accent">
+                <i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i>Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="container mt-4">
+        <!-- KPI Summary Row -->
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-lg-3">
+            <div class="tl-kpi-card">
+              <div>
+                <div class="tl-kpi-value" id="kpi-destinations">0</div>
+                <div class="tl-kpi-label">Destinations</div>
+              </div>
+              <span class="tl-kpi-icon" style="background:var(--tl-sage-soft);color:var(--tl-sage);" aria-hidden="true"><i class="bi bi-geo-alt-fill"></i></span>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="tl-kpi-card">
+              <div>
+                <div class="tl-kpi-value" id="kpi-packages">0</div>
+                <div class="tl-kpi-label">Tour Packages</div>
+              </div>
+              <span class="tl-kpi-icon" style="background:#e8f1f8;color:#1b6291;" aria-hidden="true"><i class="bi bi-luggage-fill"></i></span>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="tl-kpi-card">
+              <div>
+                <div class="tl-kpi-value" id="kpi-bookings">0</div>
+                <div class="tl-kpi-label">Booking Requests</div>
+              </div>
+              <span class="tl-kpi-icon" style="background:#fff1e8;color:#b5471c;" aria-hidden="true"><i class="bi bi-calendar2-check-fill"></i></span>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="tl-kpi-card">
+              <div>
+                <div class="tl-kpi-value" id="kpi-enquiries">0</div>
+                <div class="tl-kpi-label">Contact Enquiries</div>
+              </div>
+              <span class="tl-kpi-icon" style="background:#f3eef9;color:#5e358f;" aria-hidden="true"><i class="bi bi-envelope-paper-fill"></i></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <ul class="nav nav-pills tl-admin-tabs gap-2 mb-4" id="adminTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-destinations-btn" data-bs-toggle="pill" data-bs-target="#tab-destinations" type="button" role="tab">
+              <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>Destinations
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-packages-btn" data-bs-toggle="pill" data-bs-target="#tab-packages" type="button" role="tab">
+              <i class="bi bi-luggage me-1" aria-hidden="true"></i>Tour Packages
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-bookings-btn" data-bs-toggle="pill" data-bs-target="#tab-bookings" type="button" role="tab">
+              <i class="bi bi-calendar2-check me-1" aria-hidden="true"></i>Booking Requests
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-enquiries-btn" data-bs-toggle="pill" data-bs-target="#tab-enquiries" type="button" role="tab">
+              <i class="bi bi-envelope-open me-1" aria-hidden="true"></i>Contact Enquiries
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <!-- Manage Destinations (FR-11) -->
+          <div class="tab-pane fade show active" id="tab-destinations" role="tabpanel">
+            <div class="tl-form-card p-3 p-md-4">
+              <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+                <h2 class="h5 text-teal mb-0">Manage Destinations</h2>
+                <button type="button" class="btn btn-accent btn-sm" id="add-destination-btn">
+                  <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Add Destination
+                </button>
+              </div>
+              <div class="table-responsive">
+                <table class="table tl-table align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Destination</th>
+                      <th>Region</th>
+                      <th>Best Time</th>
+                      <th>Featured</th>
+                      <th class="text-end">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-destinations-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Manage Packages (FR-12) -->
+          <div class="tab-pane fade" id="tab-packages" role="tabpanel">
+            <div class="tl-form-card p-3 p-md-4">
+              <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+                <h2 class="h5 text-teal mb-0">Manage Tour Packages</h2>
+                <button type="button" class="btn btn-accent btn-sm" id="add-package-btn">
+                  <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Add Package
+                </button>
+              </div>
+              <div class="table-responsive">
+                <table class="table tl-table align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Package</th>
+                      <th>Duration</th>
+                      <th>Price</th>
+                      <th>Category</th>
+                      <th class="text-end">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-packages-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Manage Booking Requests (FR-13) -->
+          <div class="tab-pane fade" id="tab-bookings" role="tabpanel">
+            <div class="tl-form-card p-3 p-md-4">
+              <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+                <h2 class="h5 text-teal mb-0">Customer Booking Requests</h2>
+                <select id="filter-bookings-status" class="form-select form-select-sm" style="max-width: 190px;" aria-label="Filter booking requests by status">
+                  <option value="All">All Statuses</option>
+                  <option value="New">New</option>
+                  <option value="In Review">In Review</option>
+                  <option value="Confirmed">Confirmed</option>
+                  <option value="Closed">Closed</option>
+                </select>
+              </div>
+              <div class="table-responsive">
+                <table class="table tl-table align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>Ref ID</th>
+                      <th>Customer</th>
+                      <th>Requested Trip</th>
+                      <th>Date / Group</th>
+                      <th>Status</th>
+                      <th class="text-end">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-bookings-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Manage Contact Enquiries (FR-13) -->
+          <div class="tab-pane fade" id="tab-enquiries" role="tabpanel">
+            <div class="tl-form-card p-3 p-md-4">
+              <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+                <h2 class="h5 text-teal mb-0">General Contact Enquiries</h2>
+                <select id="filter-enquiries-status" class="form-select form-select-sm" style="max-width: 190px;" aria-label="Filter enquiries by status">
+                  <option value="All">All Statuses</option>
+                  <option value="New">New</option>
+                  <option value="In Review">In Review</option>
+                  <option value="Replied">Replied</option>
+                  <option value="Closed">Closed</option>
+                </select>
+              </div>
+              <div class="table-responsive">
+                <table class="table tl-table align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>Ref ID</th>
+                      <th>Sender</th>
+                      <th>Subject &amp; Message</th>
+                      <th>Received</th>
+                      <th>Status</th>
+                      <th class="text-end">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-enquiries-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Destination Add/Edit Modal (FR-11) -->
+  <div class="modal fade" id="destinationModal" tabindex="-1" aria-labelledby="destinationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <form id="destination-form" novalidate>
+          <div class="modal-header border-bottom px-4 py-3">
+            <h3 class="modal-title h5 text-teal fw-bold mb-0" id="destinationModalLabel">Add Destination</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body p-4">
+            <input type="hidden" id="dest-id">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="dest-name" class="form-label">Destination Name <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="dest-name" required>
+                <div class="invalid-feedback">Destination name is required.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="dest-location" class="form-label">Location / Province <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="dest-location" required>
+                <div class="invalid-feedback">Location is required.</div>
+              </div>
+              <div class="col-md-4">
+                <label for="dest-region" class="form-label">Region / Type <span class="text-danger">*</span></label>
+                <select class="form-select" id="dest-region" required>
+                  <option value="Cultural">Cultural</option>
+                  <option value="Hill Country">Hill Country</option>
+                  <option value="Coastal">Coastal</option>
+                  <option value="Wildlife">Wildlife</option>
+                  <option value="Adventure">Adventure</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label for="dest-bestTime" class="form-label">Best Time to Visit</label>
+                <input type="text" class="form-control" id="dest-bestTime" placeholder="e.g. Jan – Apr">
+              </div>
+              <div class="col-md-4">
+                <label for="dest-days" class="form-label">Recommended Stay</label>
+                <input type="text" class="form-control" id="dest-days" placeholder="e.g. 2 Days">
+              </div>
+              <div class="col-md-8">
+                <label for="dest-image" class="form-label">Image Preset or Path <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="dest-image" list="image-preset-list" required>
+                <datalist id="image-preset-list"></datalist>
+                <div class="invalid-feedback">Image path or URL is required.</div>
+              </div>
+              <div class="col-md-4 d-flex align-items-end">
+                <div class="form-check form-switch mb-2">
+                  <input class="form-check-input" type="checkbox" id="dest-featured">
+                  <label class="form-check-label fw-semibold small" for="dest-featured">Featured on Home</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <label for="dest-short" class="form-label">Short Summary <span class="text-danger">*</span></label>
+                <textarea class="form-control" id="dest-short" rows="2" required></textarea>
+                <div class="invalid-feedback">Short summary is required.</div>
+              </div>
+              <div class="col-12">
+                <label for="dest-desc" class="form-label">Full Description</label>
+                <textarea class="form-control" id="dest-desc" rows="3"></textarea>
+              </div>
+              <div class="col-12">
+                <label for="dest-highlights" class="form-label">Highlights <span class="text-muted-tl fw-normal">(one per line)</span></label>
+                <textarea class="form-control" id="dest-highlights" rows="3" placeholder="UNESCO citadel&#10;Sunrise viewpoint"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer border-top px-4 py-3">
+            <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-accent px-4">Save Destination</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Package Add/Edit Modal (FR-12) -->
+  <div class="modal fade" id="packageModal" tabindex="-1" aria-labelledby="packageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <form id="package-form" novalidate>
+          <div class="modal-header border-bottom px-4 py-3">
+            <h3 class="modal-title h5 text-teal fw-bold mb-0" id="packageModalLabel">Add Tour Package</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body p-4">
+            <input type="hidden" id="pkg-id">
+            <div class="row g-3">
+              <div class="col-md-7">
+                <label for="pkg-name" class="form-label">Package Name <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="pkg-name" required>
+                <div class="invalid-feedback">Package name is required.</div>
+              </div>
+              <div class="col-md-5">
+                <label for="pkg-destination" class="form-label">Primary Destination <span class="text-danger">*</span></label>
+                <select class="form-select" id="pkg-destination" required></select>
+                <div class="invalid-feedback">Select a linked destination.</div>
+              </div>
+              <div class="col-md-4">
+                <label for="pkg-duration" class="form-label">Duration Label <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="pkg-duration" placeholder="e.g. 4 Days / 3 Nights" required>
+                <div class="invalid-feedback">Duration is required.</div>
+              </div>
+              <div class="col-md-4">
+                <label for="pkg-days" class="form-label">Number of Days</label>
+                <input type="number" class="form-control" id="pkg-days" min="1" max="30" value="3">
+              </div>
+              <div class="col-md-4">
+                <label for="pkg-price" class="form-label">Estimated Price (USD) <span class="text-danger">*</span></label>
+                <input type="number" class="form-control" id="pkg-price" min="1" step="1" required>
+                <div class="invalid-feedback">Enter a valid positive price.</div>
+              </div>
+              <div class="col-md-4">
+                <label for="pkg-category" class="form-label">Category</label>
+                <select class="form-select" id="pkg-category">
+                  <option value="Cultural">Cultural</option>
+                  <option value="Hill Country">Hill Country</option>
+                  <option value="Coastal">Coastal</option>
+                  <option value="Wildlife">Wildlife</option>
+                  <option value="Signature">Signature</option>
+                </select>
+              </div>
+              <div class="col-md-5">
+                <label for="pkg-image" class="form-label">Image Preset or Path <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="pkg-image" list="image-preset-list" required>
+                <div class="invalid-feedback">Image path or URL is required.</div>
+              </div>
+              <div class="col-md-3 d-flex align-items-end">
+                <div class="form-check form-switch mb-2">
+                  <input class="form-check-input" type="checkbox" id="pkg-featured">
+                  <label class="form-check-label fw-semibold small" for="pkg-featured">Popular</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <label for="pkg-short" class="form-label">Description <span class="text-danger">*</span></label>
+                <textarea class="form-control" id="pkg-short" rows="2" required></textarea>
+                <div class="invalid-feedback">Package description is required.</div>
+              </div>
+              <div class="col-12">
+                <label for="pkg-inclusions" class="form-label">Included Services <span class="text-muted-tl fw-normal">(one per line)</span></label>
+                <textarea class="form-control" id="pkg-inclusions" rows="3" placeholder="Hotel stay with breakfast&#10;Private air-conditioned vehicle"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer border-top px-4 py-3">
+            <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-accent px-4">Save Package</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal (NFR-06: safe delete confirmation) -->
+  <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-body p-4 text-center">
+          <i class="bi bi-exclamation-circle text-danger fs-1 d-block mb-2" aria-hidden="true"></i>
+          <h3 class="h5 text-teal mb-2" id="confirmModalLabel">Confirm Action</h3>
+          <p class="small text-muted-tl mb-4" id="confirmModalMessage">Are you sure?</p>
+          <div class="d-flex justify-content-center gap-2">
+            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-sm btn-danger rounded-pill px-3" id="confirmModalActionBtn">Confirm</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
